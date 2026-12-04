@@ -330,3 +330,47 @@ body, html {
 }
 
 body {background: transparent;}
+
+/* Стили для кнопки музыки на главной странице */
+.music-toggle {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.music-toggle:hover {
+    transform: scale(1.05);
+}
+
+.music-toggle svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+}
+
+.music-toggle.muted {
+    color: #888;
+}
+
+.music-toggle.playing {
+    color: #2e7d32; /* Зелёный цвет при играющей музыке */
+    animation: pulse-music 2s infinite;
+}
+
+@keyframes pulse-music {
+    0% { box-shadow: 0 0 0 0 rgba(46, 125, 50, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(46, 125, 50, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(46, 125, 50, 0); }
+}

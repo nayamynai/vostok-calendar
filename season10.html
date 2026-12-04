@@ -3,40 +3,174 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Начало лета (Лиси) — Дыхание Времен</title>
+    <title>Летнее солнцестояние (Сячжи) — Дыхание Времен</title>
     <link rel="stylesheet" href="season-style.css">
 </head>
 <body class="summer">
-
-    <!-- Обертка для красивого центрирования карточек -->
-    <div class="season-wrapper">
-
+    <!-- Широкая обёртка (класс wide) для сетки блоков -->
+    <div class="season-wrapper wide">
         <div class="season-header">
-            <span class="season-tag">Сезон №7 • Лето</span>
-            <h1>Начало лета (Лися)</h1>
-            <p class="season-subtitle">Время пробуждения природы, зарождения новой энергии и притока сил.</p>
+            <span class="season-tag">Сезон №10 • Лето</span>
+            <h1>Летнее солнцестояние (Сячжи)</h1>
+            <p class="season-subtitle">Самый длинный день: начало «трёх декад жары».</p>
+            <div class="season-meta">
+                <span class="meta-chip">🗓️ Период: с 21 июня по 6 июля</span>
+            </div>
         </div>
-
-        <div class="card">
-            <h3>🌱 Описание периода</h3>
-            <p>Личунь знаменует собой официальное начало весны по восточному календарю. Солнце начинает подниматься выше, лед тает, а в природе активизируется восходящая энергия Ян.</p>
+        <div class="season-grid">
+            <!-- О сезоне -->
+            <div class="card span-6">
+                <h3>🌞 О сезоне</h3>
+                <p>Самый длинный световой день в году и точка отсчёта периода «сань фу» (трёх декад летнего зноя). Важно соблюдать баланс между активностью и дневным отдыхом.</p>
+                <div class="balance">
+                    <div class="balance-item">
+                        <span class="b-title">Ян</span>
+                        <p>достигает абсолютного пика в году</p>
+                    </div>
+                    <div class="balance-item">
+                        <span class="b-title">Инь</span>
+                        <p>зарождается в глубине, начиная свой тихий рост</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Поговорка о здоровье -->
+            <div class="card quote-card span-6">
+                <p class="quote-text">Любишь гулять в день летнего солнцестояния — люби и спать в ночь зимнего</p>
+                <span class="quote-source">🇨🇳 Древняя китайская поговорка</span>
+            </div>
+            <!-- Правила -->
+            <div class="section-label">Простые правила лета</div>
+            <div class="card span-3">
+                <h3>🍜 Питание</h3>
+                <p class="rule-lead">Лёгкая пища, освежающая лапша и сезонные овощи.</p>
+                <p>Не злоупотребляйте ледяными напитками — выбирайте воду комнатной температуры.</p>
+            </div>
+            <div class="card span-3">
+                <h3>😴 Баланс отдыха</h3>
+                <p class="rule-lead">Сохраняйте равновесие активности и отдыха.</p>
+                <p>Короткий дневной отдых (сиеста) помогает восстановить силы в длинный день.</p>
+            </div>
+            <div class="card span-3">
+                <h3>🧴 Защита от солнца</h3>
+                <p class="rule-lead">Используйте SPF, головной убор и пейте воду.</p>
+                <p>Избегайте долгого пребывания под прямыми лучами в полуденные часы.</p>
+            </div>
+            <div class="card span-3">
+                <h3>🪟 Дом</h3>
+                <p class="rule-lead">Защищайте окна от солнца плотными шторами или жалюзи.</p>
+                <p>Проветривайте квартиру ночью и ранним утром.</p>
+            </div>
+            <!-- Результат -->
+            <div class="card span-6">
+                <h3>☯️ Что даёт соблюдение этих принципов</h3>
+                <p class="lead-in">Помогает избежать летом:</p>
+                <div class="chips warn">
+                    <span class="chip">теплового удара</span>
+                    <span class="chip">истощения сил</span>
+                    <span class="chip">раздражительности</span>
+                    <span class="chip">спазмов сосудов от ледяного питья</span>
+                    <span class="chip">бессонницы</span>
+                    <span class="chip">солнечных ожогов</span>
+                </div>
+            </div>
+            <!-- Питание и чай -->
+            <div class="card span-4">
+                <h3>🥕🐟 Продукты питания</h3>
+                <div class="chips">
+                    <span class="chip">лапша</span>
+                    <span class="chip">огурцы</span>
+                    <span class="chip">помидоры</span>
+                    <span class="chip">арбуз</span>
+                    <span class="chip">персики</span>
+                    <span class="chip">баклажаны</span>
+                    <span class="chip">зелень</span>
+                    <span class="chip">бобы мунг</span>
+                    <span class="chip">мята</span>
+                    <span class="chip">лимон</span>
+                </div>
+            </div>
+            <div class="card tea-card span-2">
+                <h3>🍵 Сезонный чай</h3>
+                <p class="tea-name">Холодный настой белого или зелёного чая</p>
+            </div>
         </div>
-
-        <div class="card">
-            <h3>💡 Полезные советы для сезона:</h3>
-            <ul>
-                <li><strong>Питание:</strong> Добавьте в рацион больше зелени, проростков, лука и чеснока. Избегайте слишком жирной и тяжелой пищи.</li>
-                <li><strong>Активность:</strong> Полезно ложиться спать чуть раньше и вставать с рассветом, увеличивая физическую активность на свежем воздухе.</li>
-                <li><strong>Энергетика и эмоции:</strong> Старайтесь избегать гнева и раздражения, так как весной активна стихия Дерева, связанная с печенью и эмоциями. Больше созидайте и планируйте.</li>
-            </ul>
-        </div>
-
         <div class="back-link-wrapper">
             <a href="index.html" class="back-link">← Вернуться к календарю</a>
         </div>
-
     </div>
     <script src="season-animation.js"></script>
-
+    <!-- Кнопка музыки -->
+<button class="music-toggle muted" id="musicToggle" aria-label="Включить или выключить музыку" title="Музыка сезона">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+    </svg>
+</button>
+<audio id="seasonAudio" loop preload="auto"></audio>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    // Укажите здесь прямые пути к вашим .mp3 файлам
+    const seasonTracks = {
+        spring: "audio/spring.mp3", // из https://b23.tv/qZ9jCv2
+        summer: "audio/summer.mp3", // из https://b23.tv/Iz36dYM
+        autumn: "audio/autumn.webm", // из https://share.google/sW9PESfWFSOx3jeob
+        winter: "audio/winter.webm"  // из https://b23.tv/5KEjhl8
+    };
+    const audio = document.getElementById("seasonAudio");
+    const toggleBtn = document.getElementById("musicToggle");
+    const bodyClasses = document.body.classList;
+    // Определяем текущий сезон по классу на <body>
+    const currentSeason = ["spring", "summer", "autumn", "winter"].find(s => bodyClasses.contains(s));
+    if (!currentSeason || !seasonTracks[currentSeason]) {
+        toggleBtn.style.display = "none";
+        return;
+    }
+    audio.src = seasonTracks[currentSeason];
+    audio.volume = 0.45; // Комфортная громкость фона (45%)
+    let isMutedByUser = localStorage.getItem("seasonMusicMuted") === "true";
+    function updateButtonState(isPlaying) {
+        if (isPlaying) {
+            toggleBtn.classList.remove("muted");
+            toggleBtn.classList.add("playing");
+        } else {
+            toggleBtn.classList.add("muted");
+            toggleBtn.classList.remove("playing");
+        }
+    }
+    function tryPlay() {
+        if (isMutedByUser) return;
+        audio.play().then(() => {
+            updateButtonState(true);
+        }).catch(() => {
+            // Браузер заблокировал автозапуск — ждём первого клика пользователя
+            updateButtonState(false);
+        });
+    }
+    // Пробуем запустить сразу при загрузке
+    tryPlay();
+    // Если браузер заблокировал автостарт, запускаем при первом клике в любом месте страницы
+    const unlockAudio = () => {
+        if (!isMutedByUser && audio.paused) {
+            tryPlay();
+        }
+        document.removeEventListener("click", unlockAudio);
+    };
+    document.addEventListener("click", unlockAudio);
+    // Переключение по нажатию на значок мелодии
+    toggleBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (audio.paused) {
+            isMutedByUser = false;
+            localStorage.setItem("seasonMusicMuted", "false");
+            audio.play();
+            updateButtonState(true);
+        } else {
+            isMutedByUser = true;
+            localStorage.setItem("seasonMusicMuted", "true");
+            audio.pause();
+            updateButtonState(false);
+        }
+    });
+});
+</script>
 </body>
 </html>

@@ -3,40 +3,174 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Начало осени (Лицю) — Дыхание Времен</title>
+    <title>Осеннее равноденствие (Цюфэнь) — Дыхание Времен</title>
     <link rel="stylesheet" href="season-style.css">
 </head>
 <body class="autumn">
-
-    <!-- Обертка для красивого центрирования карточек -->
-    <div class="season-wrapper">
-
+    <!-- Широкая обёртка (класс wide) для сетки блоков -->
+    <div class="season-wrapper wide">
         <div class="season-header">
-            <span class="season-tag">Сезон №13 • Осень</span>
-            <h1>Начало осени (Лицю)</h1>
-            <p class="season-subtitle">Время пробуждения природы, зарождения новой энергии и притока сил.</p>
+            <span class="season-tag">Сезон №16 • Осень</span>
+            <h1>Осеннее равноденствие (Цюфэнь)</h1>
+            <p class="season-subtitle">День равен ночи: время подведения итогов и баланса.</p>
+            <div class="season-meta">
+                <span class="meta-chip">🗓️ Период: с 23 сентября по 7 октября</span>
+            </div>
         </div>
-
-        <div class="card">
-            <h3>🌱 Описание периода</h3>
-            <p>Личунь знаменует собой официальное начало весны по восточному календарю. Солнце начинает подниматься выше, лед тает, а в природе активизируется восходящая энергия Ян.</p>
+        <div class="season-grid">
+            <!-- О сезоне -->
+            <div class="card span-6">
+                <h3>🌓 О сезоне</h3>
+                <p>День и ночь снова равны по длительности. Гром затихает, насекомые прячутся, а природа готовится к покою. Время баланса работы и отдыха, подведения итогов и планирования.</p>
+                <div class="balance">
+                    <div class="balance-item">
+                        <span class="b-title">Ян</span>
+                        <p>уходит внутрь, уступая первенство энергии инь</p>
+                    </div>
+                    <div class="balance-item">
+                        <span class="b-title">Инь</span>
+                        <p>сравнивается с ян и начинает преобладать</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Поговорка о здоровье -->
+            <div class="card quote-card span-6">
+                <p class="quote-text">В осеннее равноденствие инь и ян в равновесии — время собирать плоды года</p>
+                <span class="quote-source">🇨🇳 Древняя китайская поговорка</span>
+            </div>
+            <!-- Правила -->
+            <div class="section-label">Простые правила осени</div>
+            <div class="card span-3">
+                <h3>🥕 Питание</h3>
+                <p class="rule-lead">Сезонные овощи и фрукты, сбалансированный тёплый рацион.</p>
+                <p>Добавляйте продукты с мягким кислым вкусом для сохранения влаги и энергии.</p>
+            </div>
+            <div class="card span-3">
+                <h3>📖 Активность</h3>
+                <p class="rule-lead">Спокойные прогулки, чтение и домашнее творчество.</p>
+                <p>Наладьте стабильный режим сна, ложась спать чуть раньше.</p>
+            </div>
+            <div class="card span-3">
+                <h3>📝 Энергетика и эмоции</h3>
+                <p class="rule-lead">Подведение промежуточных итогов и планирование зимы.</p>
+                <p>Избегайте перекосов в расписании и эмоциональных качелей.</p>
+            </div>
+            <div class="card span-3">
+                <h3>🧹 Дом</h3>
+                <p class="rule-lead">Проведите генеральную уборку перед приходом холодов.</p>
+                <p>Освободите пространство от лишнего и создайте домашний уют.</p>
+            </div>
+            <!-- Результат -->
+            <div class="card span-6">
+                <h3>☯️ Что даёт соблюдение этих принципов</h3>
+                <p class="lead-in">Помогает избежать осенью и зимой:</p>
+                <div class="chips warn">
+                    <span class="chip">осенней меланхолии</span>
+                    <span class="chip">переутомления</span>
+                    <span class="chip">нарушений сна</span>
+                    <span class="chip">сухости лёгких</span>
+                    <span class="chip">снижения иммунитета</span>
+                    <span class="chip">рассеянности</span>
+                </div>
+            </div>
+            <!-- Питание и чай -->
+            <div class="card span-4">
+                <h3>🥕🐟 Продукты питания</h3>
+                <div class="chips">
+                    <span class="chip">яблоки</span>
+                    <span class="chip">груши</span>
+                    <span class="chip">тыква</span>
+                    <span class="chip">морковь</span>
+                    <span class="chip">капуста</span>
+                    <span class="chip">грибы</span>
+                    <span class="chip">орехи</span>
+                    <span class="chip">рис</span>
+                    <span class="chip">рыба</span>
+                    <span class="chip">гранат</span>
+                </div>
+            </div>
+            <div class="card tea-card span-2">
+                <h3>🍵 Сезонный чай</h3>
+                <p class="tea-name">Выдержанный улун (Да Хун Пао)</p>
+            </div>
         </div>
-
-        <div class="card">
-            <h3>💡 Полезные советы для сезона:</h3>
-            <ul>
-                <li><strong>Питание:</strong> Добавьте в рацион больше зелени, проростков, лука и чеснока. Избегайте слишком жирной и тяжелой пищи.</li>
-                <li><strong>Активность:</strong> Полезно ложиться спать чуть раньше и вставать с рассветом, увеличивая физическую активность на свежем воздухе.</li>
-                <li><strong>Энергетика и эмоции:</strong> Старайтесь избегать гнева и раздражения, так как весной активна стихия Дерева, связанная с печенью и эмоциями. Больше созидайте и планируйте.</li>
-            </ul>
-        </div>
-
         <div class="back-link-wrapper">
             <a href="index.html" class="back-link">← Вернуться к календарю</a>
         </div>
-
     </div>
     <script src="season-animation.js"></script>
-
+    <!-- Кнопка музыки -->
+<button class="music-toggle muted" id="musicToggle" aria-label="Включить или выключить музыку" title="Музыка сезона">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+    </svg>
+</button>
+<audio id="seasonAudio" loop preload="auto"></audio>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    // Укажите здесь прямые пути к вашим .mp3 файлам
+    const seasonTracks = {
+        spring: "audio/spring.mp3", // из https://b23.tv/qZ9jCv2
+        summer: "audio/summer.mp3", // из https://b23.tv/Iz36dYM
+        autumn: "audio/autumn.webm", // из https://share.google/sW9PESfWFSOx3jeob
+        winter: "audio/winter.webm"  // из https://b23.tv/5KEjhl8
+    };
+    const audio = document.getElementById("seasonAudio");
+    const toggleBtn = document.getElementById("musicToggle");
+    const bodyClasses = document.body.classList;
+    // Определяем текущий сезон по классу на <body>
+    const currentSeason = ["spring", "summer", "autumn", "winter"].find(s => bodyClasses.contains(s));
+    if (!currentSeason || !seasonTracks[currentSeason]) {
+        toggleBtn.style.display = "none";
+        return;
+    }
+    audio.src = seasonTracks[currentSeason];
+    audio.volume = 0.45; // Комфортная громкость фона (45%)
+    let isMutedByUser = localStorage.getItem("seasonMusicMuted") === "true";
+    function updateButtonState(isPlaying) {
+        if (isPlaying) {
+            toggleBtn.classList.remove("muted");
+            toggleBtn.classList.add("playing");
+        } else {
+            toggleBtn.classList.add("muted");
+            toggleBtn.classList.remove("playing");
+        }
+    }
+    function tryPlay() {
+        if (isMutedByUser) return;
+        audio.play().then(() => {
+            updateButtonState(true);
+        }).catch(() => {
+            // Браузер заблокировал автозапуск — ждём первого клика пользователя
+            updateButtonState(false);
+        });
+    }
+    // Пробуем запустить сразу при загрузке
+    tryPlay();
+    // Если браузер заблокировал автостарт, запускаем при первом клике в любом месте страницы
+    const unlockAudio = () => {
+        if (!isMutedByUser && audio.paused) {
+            tryPlay();
+        }
+        document.removeEventListener("click", unlockAudio);
+    };
+    document.addEventListener("click", unlockAudio);
+    // Переключение по нажатию на значок мелодии
+    toggleBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (audio.paused) {
+            isMutedByUser = false;
+            localStorage.setItem("seasonMusicMuted", "false");
+            audio.play();
+            updateButtonState(true);
+        } else {
+            isMutedByUser = true;
+            localStorage.setItem("seasonMusicMuted", "true");
+            audio.pause();
+            updateButtonState(false);
+        }
+    });
+});
+</script>
 </body>
 </html>

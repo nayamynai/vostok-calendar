@@ -105,6 +105,76 @@
   document.body.appendChild(box);
 })();
 </script>
+
+<!-- Кнопка музыки для главной страницы -->
+<button class="music-toggle muted" id="musicToggle" aria-label="Включить или выключить музыку" title="Музыка сайта">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+    </svg>
+</button>
+<audio id="seasonAudio" loop preload="auto"></audio>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const audio = document.getElementById("seasonAudio");
+    const toggleBtn = document.getElementById("musicToggle");
+    
+    // Укажите здесь путь к вашему главному треку для главной страницы
+    // (например, положите его в папку audio, как и остальные)
+    audio.src = "audio/main.webm"; // или "audio/main.mp3"
+    audio.volume = 0.45; // Комфортная громкость (45%)
+    
+    let isMutedByUser = localStorage.getItem("seasonMusicMuted") === "true";
+
+    function updateButtonState(isPlaying) {
+        if (isPlaying) {
+            toggleBtn.classList.remove("muted");
+            toggleBtn.classList.add("playing");
+        } else {
+            toggleBtn.classList.add("muted");
+            toggleBtn.classList.remove("playing");
+        }
+    }
+
+    function tryPlay() {
+        if (isMutedByUser) return;
+        audio.play().then(() => {
+            updateButtonState(true);
+        }).catch(() => {
+            // Браузер заблокировал автозапуск — ждём первого клика
+            updateButtonState(false);
+        });
+    }
+
+    // Пробуем запустить сразу
+    tryPlay();
+
+    // Запуск при первом клике в любом месте страницы (если браузер заблокировал автостарт)
+    const unlockAudio = () => {
+        if (!isMutedByUser && audio.paused) {
+            tryPlay();
+        }
+        document.removeEventListener("click", unlockAudio);
+    };
+    document.addEventListener("click", unlockAudio);
+
+    // Переключение по клику на значок ноты
+    toggleBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (audio.paused) {
+            isMutedByUser = false;
+            localStorage.setItem("seasonMusicMuted", "false");
+            audio.play();
+            updateButtonState(true);
+        } else {
+            isMutedByUser = true;
+            localStorage.setItem("seasonMusicMuted", "true");
+            audio.pause();
+            updateButtonState(false);
+        }
+    });
+});
+</script>
     
 </body>
 </html>

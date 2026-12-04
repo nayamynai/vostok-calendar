@@ -233,3 +233,308 @@ ul li::before {
     position: relative;
     z-index: 2;
 }
+
+/* ================================================================
+   ДОБАВЛЕНО: широкая страница сезона с сеткой блоков.
+   Работает только там, где у обёртки есть класс "wide",
+   поэтому остальные страницы сезонов не меняются.
+   ================================================================ */
+
+.season-wrapper.wide {
+    max-width: 1000px;
+}
+
+/* Плашка с периодом под заголовком */
+.season-meta {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.meta-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 18px;
+    border-radius: 30px;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    color: var(--gold-light);
+    background: rgba(23, 36, 51, 0.7);
+    border: 1px solid var(--card-border);
+}
+
+/* Сетка из 6 колонок: блоки занимают 2, 3, 4 или все 6 */
+.season-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 25px;
+}
+
+.season-grid > .card {
+    margin-bottom: 0;
+}
+
+.span-6 { grid-column: span 6; }
+.span-4 { grid-column: span 4; }
+.span-3 { grid-column: span 3; }
+.span-2 { grid-column: span 2; }
+
+/* Заголовок-разделитель между группами блоков */
+.section-label {
+    grid-column: span 6;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 8px;
+    font-size: 12.5px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--primary-color);
+}
+
+.section-label::before,
+.section-label::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--card-border));
+}
+
+.section-label::after {
+    transform: scaleX(-1);
+}
+
+/* Ян и инь в начале сезона */
+.balance {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.balance-item {
+    padding: 16px 20px;
+    border-radius: 14px;
+    background: var(--card-accent);
+    border: 1px solid var(--card-border);
+}
+
+.balance-item .b-title {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--primary-color);
+}
+
+.balance-item p {
+    color: #ffffff;
+}
+
+/* Поговорка крупным блоком */
+.quote-card {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 38px 48px;
+    background: linear-gradient(135deg, rgba(40, 63, 90, 0.85), rgba(50, 87, 125, 0.55));
+}
+
+.quote-card::before {
+    content: "“";
+    position: absolute;
+    top: -8px;
+    left: 26px;
+    font-family: Georgia, serif;
+    font-size: 130px;
+    line-height: 1;
+    color: var(--primary-color);
+    opacity: 0.2;
+}
+
+p.quote-text {
+    max-width: 760px;
+    margin: 0 auto 14px;
+    font-size: 20px;
+    line-height: 1.6;
+    font-style: italic;
+    color: #ffffff;
+}
+
+.quote-source {
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: var(--gold-light);
+}
+
+/* Карточки правил */
+p.rule-lead {
+    margin-bottom: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.55;
+    color: #ffffff;
+}
+
+.rule-quote {
+    margin-top: 14px;
+    padding: 10px 16px;
+    border-left: 3px solid var(--primary-color);
+    border-radius: 0 10px 10px 0;
+    background: var(--card-accent);
+    font-style: italic;
+    color: #ffffff;
+}
+
+/* Теги: продукты и то, чего удастся избежать */
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.chip {
+    padding: 6px 16px;
+    border-radius: 30px;
+    font-size: 13.5px;
+    color: #ffffff;
+    background: var(--card-accent);
+    border: 1px solid var(--card-border);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.chip:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary-color);
+}
+
+.chips.warn .chip {
+    color: #ffd3d8;
+    background: rgba(255, 138, 150, 0.1);
+    border-color: rgba(255, 138, 150, 0.4);
+}
+
+p.lead-in {
+    margin-bottom: 16px;
+}
+
+/* Карточка чая */
+.tea-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+}
+
+.tea-card h3 {justify-content: center;
+}
+
+p.tea-name {
+    font-size: 22px;
+    line-height: 1.4;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+}
+
+/* Планшеты и телефоны: всё в одну колонку */
+@media (max-width: 760px) {
+    .season-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .span-6, .span-4, .span-3, .span-2, .section-label {
+        grid-column: auto;
+    }
+
+    .balance {
+        grid-template-columns: 1fr;
+    }
+
+    .quote-card {
+        padding: 34px 24px;
+    }
+
+    p.quote-text {
+        font-size: 17px;
+    }
+}
+
+/* Кнопка музыки */
+.music-toggle {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    z-index: 100;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(23, 36, 51, 0.88);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--card-border);
+    color: var(--primary-color, var(--gold-light));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+.music-toggle:hover {
+    transform: translateY(-3px) scale(1.05);
+    border-color: var(--primary-color, var(--gold-primary));
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), 0 0 18px var(--card-accent);
+}
+
+.music-toggle svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+    transition: transform 0.3s ease;
+}
+
+/* Перечёркивание иконки, когда музыка выключена */
+.music-toggle.muted {
+    opacity: 0.65;
+    color: var(--text-muted);
+}
+
+.music-toggle.muted::after {
+    content: "";
+    position: absolute;
+    width: 24px;
+    height: 1.5px;
+    background: currentColor;
+    transform: rotate(-45deg);
+    border-radius: 2px;
+}
+
+/* Мягкое пульсирующее свечение, когда музыка играет */
+.music-toggle.playing {
+    border-color: var(--primary-color, var(--gold-primary));
+    animation: musicPulse 2.8s infinite ease-in-out;
+}
+
+@keyframes musicPulse {
+    0%, 100% {
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4), 0 0 0 0 var(--card-accent);
+    }
+    50% {
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4), 0 0 0 10px transparent;
+    }
+}
+
+@media (max-width: 760px) {
+    .music-toggle {
+        bottom: 20px;
+        right: 20px;
+        width: 44px;
+        height: 44px;
+    }
+}
