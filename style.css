@@ -331,46 +331,56 @@ body, html {
 
 body {background: transparent;}
 
-/* Стили для кнопки музыки на главной странице */
+/* Красивая кнопка музыки в стиле шапки сайта */
 .music-toggle {
     position: fixed;
-    bottom: 20px;
-    right: 20px;
-    width: 44px;
-    height: 44px;
+    bottom: 25px;
+    right: 25px;
+    width: 48px;
+    height: 48px;
     border-radius: 50%;
-    border: none;
-    background: rgba(255, 255, 255, 0.9);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(212, 175, 55, 0.6); /* Золотистая рамка */
+    background: rgba(18, 40, 75, 0.85); /* Тёмно-синий фон под тему сайта */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
     z-index: 1000;
-    transition: transform 0.2s ease, background 0.2s ease;
+    transition: all 0.3s ease;
 }
 
 .music-toggle:hover {
-    transform: scale(1.05);
+    transform: scale(1.08);
+    background: rgba(26, 54, 101, 0.95);
+    border-color: rgba(212, 175, 55, 1);
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
 }
 
 .music-toggle svg {
-    width: 20px;
-    height: 20px;
-    fill: currentColor;
+    width: 22px;
+    height: 22px;
+    fill: #d4af37; /* Золотистая иконка ноты */
+    transition: fill 0.3s ease;
 }
 
+/* Состояние при выключенной музыке (приглушенный цвет) */
 .music-toggle.muted {
-    color: #888;
+    opacity: 0.7;
 }
 
+.music-toggle.muted svg {
+    fill: #8a9ba8;
+}
+
+/* Состояние при играющей музыке */
 .music-toggle.playing {
-    color: #2e7d32; /* Зелёный цвет при играющей музыке */
-    animation: pulse-music 2s infinite;
+    border-color: #d4af37;
+    animation: pulse-gold 2s infinite;
 }
 
-@keyframes pulse-music {
-    0% { box-shadow: 0 0 0 0 rgba(46, 125, 50, 0.4); }
-    70% { box-shadow: 0 0 0 10px rgba(46, 125, 50, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(46, 125, 50, 0); }
+@keyframes pulse-gold {
+    0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4); }
+    70% { box-shadow: 0 0 0 12px rgba(212, 175, 55, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
 }
