@@ -11,7 +11,7 @@ const seasons = [
 
 const zodiacSigns = ["立春", "雨水", "惊蛰", "春分", "清明", "谷雨", "立夏", "小满", "芒种", "夏至", "小暑", "大暑", "立秋", "处暑", "白露", "秋分", "寒露", "霜降", "小雪", "大雪", "冬至", "小寒", "大寒 "];
 
-// 1. Генерация внешнего кольца зодиака
+// 1. Внешнее кольцо
 const zodiacRing = document.getElementById('zodiacRing');
 const radius = 300;
 const totalZodiac = zodiacSigns.length;
@@ -29,7 +29,7 @@ zodiacSigns.forEach((sign, index) => {
     zodiacRing.appendChild(div);
 });
 
-// 2. Генерация кликабельных секторов-ссылок для 24 сезонов
+// 2. Секторы-ссылки
 const seasonsWheel = document.getElementById('seasonsWheel');
 const seasonTitle = document.getElementById('seasonTitle');
 const seasonDesc = document.getElementById('seasonDesc');
@@ -59,7 +59,6 @@ for (let i = 0; i < totalSeasons; i++) {
             selectedSector = sector;
             sector.classList.add('active-sector');
 
-            // Показываем текст в центре
             seasonTitle.textContent = currentSeasonName;
             seasonDesc.textContent = `Сезон #${i + 1} из 24 (Нажмите еще раз для открытия)`;
         } else {

@@ -229,7 +229,7 @@ body, html {
 .info-blocks-section {
     display: flex;
     justify-content: center;
-    gap: 30px;
+    gap: 24px;
     max-width: 1100px;
     width: 90%;
     margin: 30px auto 20px auto;
@@ -383,4 +383,12 @@ body {background: transparent;}
     0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4); }
     70% { box-shadow: 0 0 0 12px rgba(212, 175, 55, 0); }
     100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+}
+
+.cards-grid {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-top: 32px;
 }

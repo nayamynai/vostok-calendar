@@ -3,11 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Малая жара (Сяошу) — Дыхание Времен</title>
+    <title>Малая жара (Сяошу) — Туншу</title>
     <link rel="stylesheet" href="season-style.css">
 </head>
 <body class="summer">
-    <!-- Широкая обёртка (класс wide) для сетки блоков -->
     <div class="season-wrapper wide">
         <div class="season-header">
             <span class="season-tag">Сезон №11 • Лето</span>
@@ -35,8 +34,9 @@
             </div>
             <!-- Поговорка о здоровье -->
             <div class="card quote-card span-6">
+                <p class="quote-zh" lang="zh-Hans">小暑养生先摄心，心静自然凉</p>
                 <p class="quote-text">В Малую жару береги спокойствие духа — тихое сердце само рождает прохладу</p>
-                <span class="quote-source">🇨🇳 Древняя китайская поговорка</span>
+                <span class="quote-source">© Китайская мудрость</span>
             </div>
             <!-- Правила -->
             <div class="section-label">Простые правила лета</div>
@@ -108,12 +108,11 @@
 <audio id="seasonAudio" loop preload="auto"></audio>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
-    // Укажите здесь прямые пути к вашим .mp3 файлам
     const seasonTracks = {
-       spring: "spring.webm", // из https://b23.tv/qZ9jCv2
-        summer: "summer.mp3", // из https://b23.tv/Iz36dYM
-        autumn: "autumn.webm", // из https://share.google/sW9PESfWFSOx3jeob
-        winter: "winter.webm"  // из https://b23.tv/5KEjhl8
+        spring: "spring.webm",
+        summer: "summer.mp3",
+        autumn: "autumn.webm",
+        winter: "winter.webm" 
     };
     const audio = document.getElementById("seasonAudio");
     const toggleBtn = document.getElementById("musicToggle");
@@ -125,7 +124,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
     }
     audio.src = seasonTracks[currentSeason];
-    audio.volume = 0.45; // Комфортная громкость фона (45%)
+    audio.volume = 0.45;
     let isMutedByUser = localStorage.getItem("seasonMusicMuted") === "true";
     function updateButtonState(isPlaying) {
         if (isPlaying) {
@@ -141,13 +140,10 @@ document.addEventListener("DOMContentLoaded", () => {
         audio.play().then(() => {
             updateButtonState(true);
         }).catch(() => {
-            // Браузер заблокировал автозапуск — ждём первого клика пользователя
             updateButtonState(false);
         });
     }
-    // Пробуем запустить сразу при загрузке
     tryPlay();
-    // Если браузер заблокировал автостарт, запускаем при первом клике в любом месте страницы
     const unlockAudio = () => {
         if (!isMutedByUser && audio.paused) {
             tryPlay();

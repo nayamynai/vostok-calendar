@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Праздники</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .home-link { text-decoration: none; transition: background 0.3s ease, box-shadow 0.3s ease; }
+        .home-link:hover { background: rgba(212, 175, 55, 0.28); box-shadow: 0 0 20px rgba(212, 175, 55, 0.35); }
+        .h-top { display: flex; align-items: center; justify-content: space-between; width: 100%; margin-bottom: 18px; }
+        .info-card .card-icon { margin-bottom: 0; }
+        .h-date {
+            display: flex; align-items: baseline; gap: 8px;
+            padding: 6px 16px 8px;
+            background: rgba(18, 29, 42, 0.55);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            border-radius: 16px;
+        }
+        .h-day { font-size: 26px; font-weight: 700; line-height: 1; color: var(--gold-light); }
+        .h-month { font-size: 14px; color: var(--text-main); }
+        .h-tag {
+            margin-bottom: 10px; padding: 2px 12px;
+            font-size: 11px; letter-spacing: 1px;
+            color: var(--gold-light);
+            background: rgba(212, 175, 55, 0.14);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 30px;
+        }
+        .info-card .h-zh { flex-grow: 0; margin-bottom: 8px; font-size: 14px; letter-spacing: 1px; }
+        .h-zh span { font-size: 17px; color: var(--text-main); }
+        .info-card .h-note { flex-grow: 0; margin-bottom: 14px; font-style: italic; font-size: 12.5px; }
+        .info-card .h-text { margin: 6px 0 0; padding-top: 14px; width: 100%; border-top: 1px dashed rgba(212, 175, 55, 0.35); }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header class="site-header">
+        <a class="logo home-link" href="index.html">
+            <span class="logo-icon">←</span>
+            <span class="logo-text">На главную</span>
+        </a>
+        <div class="intro-content">
+            <h1>Праздники</h1>
+            <p>Традиционные восточные праздники и их обычаи.</p>
+        </div>
+    </header>
+    <main class="info-blocks-section">
+        <article class="info-card">
+            <div class="h-top">
+                <div class="h-date"><span class="h-day">1</span><span class="h-month">января</span></div>
+                <div class="card-icon" aria-hidden="true">🎆</div>
+            </div>
+            <h3>Новый год</h3>
+            <p class="h-zh"><span lang="zh-Hans">元旦</span></p>
+            <p class="h-text">Официальный государственный праздник, знаменующий начало календарного года по григорианскому календарю. В отличие от Праздника Весны, не имеет глубоких традиционных ритуалов, но является выходным днём, когда люди отдыхают и встречаются с друзьями. Традиций как таковых нет: это светский праздник, который в Китае обычно проводят дома с семьёй или в коротких поездках, без специальных обрядов или символических блюд.</p>
+        </article>
+        <article class="info-card">
+            <div class="h-top">
+                <div class="h-date"><span class="h-day">5</span><span class="h-month">февраля</span></div>
+                <div class="card-icon" aria-hidden="true">🥟</div>
+            </div>
+            <span class="h-tag">Праздник Весны</span>
+            <h3>Канун Нового года по лунному календарю</h3>
+            <p class="h-zh"><span lang="zh-Hans">除夕</span> Чуси</p>
+            <p class="h-note">Первый день праздничного периода Весны, в 2027 году выпадает на пятницу</p>
+            <p class="h-text">Самый важный момент Праздника Весны, когда вся семья собирается за новогодним ужином. Это время проводов старого года и подготовки к встрече нового. Люди тщательно убирают дом, наклеивают красные парные надписи на двери, а вечером садятся за стол, где обязательно есть пельмени и рыба, символизирующие достаток и счастье; после ужина принято бодрствовать всю ночь, смотреть новогодний гала-концерт и запускать фейерверки.</p>
+        </article>
+        <article class="info-card">
+            <div class="h-top">
+                <div class="h-date"><span class="h-day">6</span><span class="h-month">февраля</span></div>
+                <div class="card-icon" aria-hidden="true">🧧</div>
+            </div>
+            <span class="h-tag">Праздник Весны</span>
+            <h3>Праздник Весны / Китайский Новый год</h3>
+            <p class="h-zh"><span lang="zh-Hans">春节</span></p>
+            <p class="h-note">1-й день 1-го лунного месяца</p>
+            <p class="h-text">Новый год по традиционному лунному календарю получил название Праздник весны (Чуньцзе). Главный традиционный праздник Китая, начало нового года по лунному календарю, символизирующий возрождение природы и семейное единение. Празднование длится около двух недель и завершается Праздником фонарей. В первые дни люди надевают новую одежду, навещают родственников и старших, желая им долголетия, а детям дарят красные конверты с деньгами (хунбао); повсюду звучат поздравления, а атмосфера наполнена красным цветом, символизирующим удачу и радость.</p>
+        </article>
+        <article class="info-card">
+            <div class="h-top">
+                <div class="h-date"><span class="h-day">20</span><span class="h-month">февраля</span></div>
+                <div class="card-icon" aria-hidden="true">🏮</div>
+            </div>
+            <span class="h-tag">Праздник Весны</span>
+            <h3>Праздник фонарей</h3>
+            <p class="h-zh"><span lang="zh-Hans">元宵节</span> Юаньсяоцзе</p>
+            <p class="h-text">Праздник фонарей, который завершает цикл празднований Праздника Весны, он приходится на 15-й день первого лунного месяца и символизирует первую полную луну нового года. В этот день люди выходят на улицы, чтобы любоваться тысячами ярких фонарей разных форм и размеров, разгадывать загадки, написанные на фонарях, и есть традиционные сладкие рисовые шарики таньюань, которые символизируют единство и гармонию всей семьи.</p>
+        </article>
+        <article class="info-card">
+            <div class="h-top">
+                <div class="h-date"><span class="h-day">8</span><span class="h-month">марта</span></div>
+                <div class="card-icon" aria-hidden="true">💐</div>
+            </div>
+            <h3>Международный женский день</h3>
+            <p class="h-zh"><span lang="zh-Hans">妇女节</span></p>
+            <p class="h-text">Праздник, посвящённый женщинам, который в Китае имеет статус «частичного» выходного: женщины имеют право на полдня отдыха. Это не общенациональный выходной для всех. В этот день проводятся мероприятия, чествующие женщин: концерты, спортивные соревнования, ярмарки вакансий для женщин, а также занятия по флористике и творческие мастерские, подчёркивающие вклад женщин в общество.</p>
+        </article>
+        <article class="info-card">
+            <div class="h-top">
+                <div class="h-date"><span class="h-day">5</span><span class="h-month">апреля</span></div>
+                <div class="card-icon" aria-hidden="true">🌿</div>
+            </div>
+            <h3>Цинмин / День поминовения усопших</h3>
+            <p class="h-zh"><span lang="zh-Hans">清明节</span></p>
+            <p class="h-text">Древний праздник, связанный с почитанием предков, а также с наступлением тепла и пробуждением природы. В этот день принято посещать могилы родственников, приводить их в порядок, совершать жертвоприношения и сжигать бумажные деньги. Одновременно Цинмин — это время загородных прогулок, любования весенней природой и вдыхания свежего воздуха, поэтому его также называют «Днём прогулки по первой траве».</p>
+        </article>
+        <article class="info-card">
+            <div class="h-top">
+                <div class="h-date"><span class="h-day">1</span><span class="h-month">мая</span></div>
+                <div class="card-icon" aria-hidden="true">🔨</div>
+            </div>
+            <h3>День труда</h3>
+            <p class="h-zh"><span lang="zh-Hans">劳动节</span></p>
+            <p class="h-text">Официальный государственный праздник, посвящённый труду и трудящимся, отмечаемый с 1950-х годов. Это один из «золотых» отпускных периодов в Китае, когда люди получают несколько выходных дней подряд. Традиций как таковых нет: люди отдыхают, путешествуют, посещают массовые мероприятия, а руководство страны выступает с поздравлениями в адрес рабочих и служащих.</p>
+        </article>
+        <article class="info-card">
+            <div class="h-top">
+                <div class="h-date"><span class="h-day">4</span><span class="h-month">мая</span></div>
+                <div class="card-icon" aria-hidden="true">🎓</div>
+            </div>
+            <h3>День молодёжи</h3>
+            <p class="h-zh"><span lang="zh-Hans">青年节</span></p>
+            <p class="h-text">Праздник, установленный в 1949 году в память о патриотическом «Движении 4 мая» 1919 года, начавшемся с протеста пекинских студентов. Это день молодёжи и студентов, который отмечается различными общественными и волонтёрскими акциями, а также церемониями совершеннолетия для молодых людей, достигших 18 лет; выходной по этому случаю предоставляется только молодёжи старше 14 лет (полдня). В этот день в вузах и школах проходят лекции, спортивные соревнования, волонтёрские акции и творческие фестивали, молодые люди участвуют в общественных мероприятиях, чтобы показать свою активность и вклад в развитие страны.</p>
+        </article>
+        <article class="info-card">
+            <div class="h-top">
+                <div class="h-date"><span class="h-day">1</span><span class="h-month">июня</span></div>
+                <div class="card-icon" aria-hidden="true">🎈</div>
+            </div>
+            <h3>День защиты детей</h3>
+            <p class="h-zh"><span lang="zh-Hans">儿童节</span></p>
+            <p class="h-text">Международный праздник, широко отмечаемый в Китае, хотя и не являющийся общенациональным выходным. В этот день школы и детские сады проводят утренники, концерты, спортивные игры и экскурсии, а родители стараются уделить детям больше внимания и порадовать их подарками. Многие города организуют бесплатные входы в музеи и развлекательные центры для детей, создавая для них яркие и незабываемые впечатления. Праздник подчёркивает заботу общества о подрастающем поколении.</p>
+        </article>
+        <article class="info-card">
+            <div class="h-top">
+                <div class="h-date"><span class="h-day">9</span><span class="h-month">июня</span></div>
+                <div class="card-icon" aria-hidden="true">🐉</div>
+            </div>
+            <h3>Праздник драконьих лодок</h3>
+            <p class="h-zh"><span lang="zh-Hans">端午节</span></p>
+            <p class="h-text">Традиционный праздник, связанный с памятью о древнем поэте Цюй Юане наступлением лета. Главные традиции — гонки на драконьих лодках под удары гонгов и барабанов, а также приготовление и поедание цзунцзы (клейкого риса, завёрнутого в бамбуковые или тростниковые листья). В домах вешают ветки полыни и ивы, чтобы отогнать злые силы и привлечь здоровье для всей семьи.</p>
+        </article>
+        <article class="info-card">
+            <div class="h-top">
+                <div class="h-date"><span class="h-day">10</span><span class="h-month">сентября</span></div>
+                <div class="card-icon" aria-hidden="true">📚</div>
+            </div>
+            <h3>День учителя</h3>
+            <p class="h-zh"><span lang="zh-Hans">教师节</span></p>
+            <p class="h-text">Профессиональный праздник, установленный в 1985 году для выражения признательности педагогам. Не является выходным днём. В этот день ученики и их родители поздравляют учителей, дарят им цветы, открытки и небольшие подарки, а школы проводят торжественные собрания и концерты, чествуя вклад учителей в образование и воспитание подрастающего поколения.</p>
+        </article>
+        <article class="info-card">
+            <div class="h-top">
+                <div class="h-date"><span class="h-day">15</span><span class="h-month">сентября</span></div>
+                <div class="card-icon" aria-hidden="true">🥮</div>
+            </div>
+            <h3>Праздник середины осени</h3>
+            <p class="h-zh"><span lang="zh-Hans">中秋节</span></p>
+            <p class="h-text">Один из самых важных традиционных праздников Китая, который приходится на полную луну середины осени и символизирует семейное единство. В этот день вся семья собирается вместе, чтобы любоваться самой яркой и круглой луной года, есть традиционные лунные пряники юэбин разных вкусов, а на улицах городов развешивают красивые фонари, многие семьи выходят на открытые площадки, чтобы насладиться лунным светом и теплым осенним воздухом.</p>
+        </article>
+        <article class="info-card">
+            <div class="h-top">
+                <div class="h-date"><span class="h-day">1</span><span class="h-month">октября</span></div>
+                <div class="card-icon" aria-hidden="true">🎇</div>
+            </div>
+            <h3>Национальный день / День образования КНР</h3>
+            <p class="h-zh"><span lang="zh-Hans">国庆节</span></p>
+            <p class="h-text">Главный государственный праздник, установленный в честь провозглашения Китайской Народной Республики 1 октября 1949 года. Это один из самых длинных выходных периодов в году («золотая неделя»). Празднование включает торжественные церемонии, концерты, фейерверки. На площади Тяньаньмэнь в Пекине проходят торжественные парады и поднятие флага, по всей стране развешивают национальные флаги, люди отправляются в большие путешествия по разным уголкам Китая, посещают исторические памятники и участвуют в праздничных мероприятиях, наполняя города атмосферой гордости и радости.</p>
+        </article>
+        <article class="info-card">
+            <div class="h-top">
+                <div class="h-date"><span class="h-day">25</span><span class="h-month">декабря</span></div>
+                <div class="card-icon" aria-hidden="true">🎄</div>
+            </div>
+            <h3>Рождество</h3>
+            <p class="h-zh"><span lang="zh-Hans">圣诞节</span></p>
+            <p class="h-text">Не является официальным праздником в Китае, но широко отмечается в коммерческой и молодёжной среде, особенно в крупных городах. Это светское, скорее развлекательное событие: торговые центры украшают ёлки и гирлянды, проводятся распродажи, а молодёжь обменивается подарками и встречается с друзьями. Религиозный смысл для большинства нехристианского населения отсутствует. Не является официальным выходным днём на материке, поэтому большинство людей ходят на работу и учёбу как обычно.</p>
+        </article>
+    </main>
+</div>
+</body>
+</html>

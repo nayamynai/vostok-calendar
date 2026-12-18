@@ -1,30 +1,26 @@
-// season-animation.js — Генератор падающих частиц для сезонов
 
 document.addEventListener("DOMContentLoaded", () => {
-    // Создаем контейнер для частиц
     const container = document.createElement("div");
     container.className = "particles-container";
     document.body.prepend(container);
 
-    // Определяем тип сезона по классу body
-    let particleSymbol = "❄️"; // по умолчанию зима (снежинки)
+    let particleSymbol = "❄️";
     let particleCount = 25;
 
     if (document.body.classList.contains("spring")) {
-        particleSymbol = "🌸"; // лепестки сакуры/весны
+        particleSymbol = "🌸";
         particleCount = 20;
     } else if (document.body.classList.contains("summer")) {
-        particleSymbol = "🍀"; // летние искры / пыльца
+        particleSymbol = "🍀";
         particleCount = 18;
     } else if (document.body.classList.contains("autumn")) {
-        particleSymbol = "🍂"; // осенние листья
+        particleSymbol = "🍂";
         particleCount = 22;
     } else if (document.body.classList.contains("winter")) {
-        particleSymbol = "❄️"; // снежинки
+        particleSymbol = "❄️";
         particleCount = 25;
     }
 
-    // Генерируем частицы
     for (let i = 0; i < particleCount; i++) {
         const particle = document.createElement("div");
         particle.className = "particle";

@@ -49,7 +49,7 @@
             color: #0d1520;
         }
 
-        /* ───────── Легенда-фильтр ───────── */
+        /* Легенда */
         .legend {
             max-width: 1000px;
             margin: 0 auto 34px;
@@ -177,7 +177,7 @@
             border: 1px solid hsl(var(--jh) 70% 58% / 0.85);
         }
 
-        /* ───────── Сетка месяцев ───────── */
+        /* Месяцы */
         .months-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -309,7 +309,7 @@
             opacity: 0.85;
         }
 
-        /* ───────── Подсказка ───────── */
+        /* Подсказка */
         .tip {
             position: fixed;
             left: 0;
@@ -342,7 +342,7 @@
             transform: translateY(1px);
         }
 
-        /* ───────── Окно праздника ───────── */
+        /* Праздник */
         .modal {
             position: fixed;
             inset: 0;
@@ -780,7 +780,7 @@ const tip = document.getElementById('tip');
 const modal = document.getElementById('modal');
 const mClose = document.getElementById('mClose');
  
-/* ───────── Легенда: 12 индикаторов Цзянь Чу ───────── */
+/* Легенда: 12 индикаторов Цзянь Чу */
 document.getElementById('jcGrid').innerHTML = JC.map((j, i) =>
     '<div class="jc-chip" style="--jh:' + j.h + '"><span class="jc-sw"></span>' +
     '<span><b>' + j.zh + '</b> ' + j.py + ' <small>' + j.ru + '</small></span></div>'
@@ -789,7 +789,7 @@ document.getElementById('jcGrid').innerHTML = JC.map((j, i) =>
 document.getElementById('jcBox').style.setProperty('--bg',
     'linear-gradient(135deg,' + JC.map((j, i) => jcColor(i)).join(',') + ')');
  
-/* ───────── Построение месяцев ───────── */
+/* Построение месяцев */
 function buildMonth(m) {
     const first = (new Date(YEAR, m, 1).getDay() + 6) % 7; // понедельник = 0
     const total = daysInMonth(YEAR, m);
@@ -835,7 +835,7 @@ function buildMonth(m) {
 }
 monthsEl.innerHTML = MONTHS_NOM.map((_, m) => buildMonth(m)).join('');
  
-/* ───────── Применение фильтров ───────── */
+/* Применение фильтров */
 function applyState() {
     Object.keys(state).forEach(k => monthsEl.classList.toggle('show-' + k, state[k]));
     jcLegend.classList.toggle('off', !state.jc);
@@ -871,7 +871,7 @@ document.getElementById('legend').addEventListener('change', e => {
     applyState();
 });
 
-/* ───────── Подсказка ───────── */
+/* Подсказка */
 function dateLabel(key) {
     const [y, m, d] = key.split('-').map(Number);
     return d + ' ' + MONTHS_GEN[m - 1] + ' ' + y + ', ' + WEEKDAYS[new Date(y, m - 1, d).getDay()];
@@ -934,7 +934,7 @@ monthsEl.addEventListener('focusin', e => {
 monthsEl.addEventListener('focusout', hideTip);
 window.addEventListener('scroll', hideTip, { passive: true });
  
-/* ───────── Окно праздника ───────── */
+/* Окно праздника */
 let lastFocus = null;
  
 function jcBlock(info, withTitle) {

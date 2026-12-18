@@ -8,7 +8,7 @@
     --text-muted: #d1dce5;
 }
 
-/* Смягченные мягко-светящиеся градиенты под сезоны */
+/* Градиенты под сезоны */
 body.spring {
     --primary-color: #f092b0;
     --bg-gradient: radial-gradient(circle at 50% 25%, #56394c 0%, #22354c 60%, #152232 100%);
@@ -192,7 +192,7 @@ ul li::before {
     width: 100vw;
     height: 100vh;
     pointer-events: none;
-    z-index: 0; /* Располагается поверх фона, но под текстом */
+    z-index: 0;
     overflow: hidden;
 }
 
@@ -228,17 +228,10 @@ ul li::before {
     }
 }
 
-/* Убедимся, что контент страниц находится поверх анимации */
 .season-wrapper {
     position: relative;
     z-index: 2;
 }
-
-/* ================================================================
-   ДОБАВЛЕНО: широкая страница сезона с сеткой блоков.
-   Работает только там, где у обёртки есть класс "wide",
-   поэтому остальные страницы сезонов не меняются.
-   ================================================================ */
 
 .season-wrapper.wide {
     max-width: 1000px;
@@ -266,7 +259,6 @@ ul li::before {
     border: 1px solid var(--card-border);
 }
 
-/* Сетка из 6 колонок: блоки занимают 2, 3, 4 или все 6 */
 .season-grid {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
@@ -307,7 +299,7 @@ ul li::before {
     transform: scaleX(-1);
 }
 
-/* Ян и инь в начале сезона */
+/* Ян и инь */
 .balance {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -335,7 +327,7 @@ ul li::before {
     color: #ffffff;
 }
 
-/* Поговорка крупным блоком */
+/* Суюйчик */
 .quote-card {
     position: relative;
     overflow: hidden;
@@ -390,7 +382,7 @@ p.rule-lead {
     color: #ffffff;
 }
 
-/* Теги: продукты и то, чего удастся избежать */
+/* Теги */
 .chips {
     display: flex;
     flex-wrap: wrap;
@@ -422,7 +414,7 @@ p.lead-in {
     margin-bottom: 16px;
 }
 
-/* Карточка чая */
+/* Чай */
 .tea-card {
     display: flex;
     flex-direction: column;
@@ -440,7 +432,6 @@ p.tea-name {
     color: #ffffff;
 }
 
-/* Планшеты и телефоны: всё в одну колонку */
 @media (max-width: 760px) {
     .season-grid {
         grid-template-columns: 1fr;
@@ -515,7 +506,7 @@ p.tea-name {
     border-radius: 2px;
 }
 
-/* Мягкое пульсирующее свечение, когда музыка играет */
+/* Свечение, когда музыка играет */
 .music-toggle.playing {
     border-color: var(--primary-color, var(--gold-primary));
     animation: musicPulse 2.8s infinite ease-in-out;
@@ -538,3 +529,35 @@ p.tea-name {
         height: 44px;
     }
 }
+
+/* Цитата на китайском */
+.quote-zh {
+    font-size: 1.45rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    line-height: 1.5;
+    margin: 0 0 12px;
+    font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+}
+
+/* Перевод на русский */
+.quote-card .quote-text {
+    margin: 0 0 16px;
+}
+
+.quote-card .quote-source {
+    font-size: 0.8rem;
+    opacity: 0.65;
+    letter-spacing: 0.04em;
+    text-transform: lowercase;
+}
+
+.quote-card .quote-zh,
+.quote-card .quote-text {
+    max-width: 36ch;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+
+

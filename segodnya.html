@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>День по календарю</title>
+    <link rel="stylesheet" href="season-style.css">
+</head>
+<body class="winter">
+    <div class="season-wrapper wide">
+        <div class="season-header">
+            <span class="season-tag" id="dayTag">Ежедневный расчёт</span>
+            <h1 id="todayTitle">Сегодня</h1>
+            <p class="season-subtitle" id="todaySubtitle">Загрузка параметров дня...</p>
+            <div class="season-meta" id="todayMeta"></div>
+        </div>
+
+        <div class="season-grid">
+            <div class="card span-6">
+                <h3>🧭 Цзянь Чу (чиновник дня)</h3>
+                <p class="rule-lead" id="jianchuName">—</p>
+                <p id="jianchuDesc">—</p>
+            </div>
+
+            <div class="card span-6">
+                <h3>⚡ День Ша</h3>
+                <p class="rule-lead" id="shaStatus">—</p>
+                <p id="shaDesc">—</p>
+            </div>
+
+            <div class="card span-6">
+                <h3>✅ Рекомендации на сегодня</h3>
+                <div class="chips" id="doChips"></div>
+            </div>
+
+            <div class="card span-6">
+                <h3>⛔ Чего лучше избегать</h3>
+                <div class="chips warn" id="avoidChips"></div>
+            </div>
+        </div>
+
+        <div class="back-link-wrapper">
+            <a href="index.html" class="back-link">← Вернуться к календарю</a>
+        </div>
+    </div>
+
+    <button class="music-toggle muted" id="musicToggle" aria-label="Включить или выключить музыку" title="Музыка сезона">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+        </svg>
+    </button>
+    <audio id="seasonAudio" loop preload="auto"></audio>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const now = new Date();
+        const month = now.getMonth() + 1;
+        const day = now.getDate();
+
+        const solarTerms = [
+            { name: "Начало весны (Личунь)", num: 1, season: "Весна", cls: "spring", m: 2, d: 4 },
+            { name: "Дождевая вода (Юйшуй)", num: 2, season: "Весна", cls: "spring", m: 2, d: 19 },
+            { name: "Пробуждение насекомых (Цзинчжэ)", num: 3, season: "Весна", cls: "spring", m: 3, d: 5 },
+            { name: "Весеннее равноденствие (Чуньфэнь)", num: 4, season: "Весна", cls: "spring", m: 3, d: 20 },
+            { name: "Чисто и ясно (Цинмин)", num: 5, season: "Весна", cls: "spring", m: 4, d: 4 },
+            { name: "Хлебные дожди (Гуюй)", num: 6, season: "Весна", cls: "spring", m: 4, d: 20 },
+            { name: "Начало лета (Лися)", num: 7, season: "Лето", cls: "summer", m: 5, d: 5 },
+            { name: "Малые зёрна (Сяомань)", num: 8, season: "Лето", cls: "summer", m: 5, d: 21 },
+            { name: "Колосья в колосе (Манчжун)", num: 9, season: "Лето", cls: "summer", m: 6, d: 5 },
+            { name: "Летнее солнцестояние (Сячжи)", num: 10, season: "Лето", cls: "summer", m: 6, d: 21 },
+            { name: "Малая жара (Сяошу)", num: 11, season: "Лето", cls: "summer", m: 7, d: 7 },
+            { name: "Большая жара (Дашу)", num: 12, season: "Лето", cls: "summer", m: 7, d: 22 },
+            { name: "Начало осени (Лицю)", num: 13, season: "Осень", cls: "autumn", m: 8, d: 7 },
+            { name: "Предел жары (Чушу)", num: 14, season: "Осень", cls: "autumn", m: 8, d: 22 },
+            { name: "Белая роса (Байлу)", num: 15, season: "Осень", cls: "autumn", m: 9, d: 7 },
+            { name: "Осеннее равноденствие (Цюфэнь)", num: 16, season: "Осень", cls: "autumn", m: 9, d: 22 },
+            { name: "Холодные росы (Ханьлу)", num: 17, season: "Осень", cls: "autumn", m: 10, d: 8 },
+            { name: "Выпадение инея (Шуанцзян)", num: 18, season: "Осень", cls: "autumn", m: 10, d: 23 },
+            { name: "Начало зимы (Лидун)", num: 19, season: "Зима", cls: "winter", m: 11, d: 7 },
+            { name: "Малые снега (Сяосюэ)", num: 20, season: "Зима", cls: "winter", m: 11, d: 22 },
+            { name: "Большие снега (Дасюэ)", num: 21, season: "Зима", cls: "winter", m: 12, d: 7 },
+            { name: "Зимнее солнцестояние (Дунчжи)", num: 22, season: "Зима", cls: "winter", m: 12, d: 21 },
+            { name: "Малые холода (Сяохань)", num: 23, season: "Зима", cls: "winter", m: 1, d: 5 },
+            { name: "Большие холода (Дахань)", num: 24, season: "Зима", cls: "winter", m: 1, d: 20 }
+        ];
+
+        const sortedTerms = [...solarTerms].sort((a, b) => (a.m * 100 + a.d) - (b.m * 100 + b.d));
+        const todayVal = month * 100 + day;
+        let currentTerm = sortedTerms[sortedTerms.length - 1];
+        for (const t of sortedTerms) {
+            if (todayVal >= t.m * 100 + t.d) currentTerm = t;
+            else break;
+        }
+
+        document.body.className = currentTerm.cls;
+
+        const branches = ["Крыса (子)", "Бык (丑)", "Тигр (寅)", "Кролик (卯)", "Дракон (辰)", "Змея (巳)", "Лошадь (午)", "Коза (未)", "Обезьяна (申)", "Петух (酉)", "Собака (戌)", "Свинья (亥)"];
+        const utcToday = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+        const utcRef = Date.UTC(1900, 0, 1);
+        const daysDiff = Math.floor((utcToday - utcRef) / 86400000);
+        const dayBranchIdx = ((daysDiff + 10) % 12 + 12) % 12;
+        const monthBranchIdx = Math.floor((currentTerm.num - 1) / 2);
+
+        const jianChuList = [
+            { key: "jian", name: "Цзянь (建 — Установление)", desc: "День старта и закладки намерений, но не для крупных сделок и переездов.", doList: ["планирование", "обучение", "старт идей"], avoidList: ["переезд", "свадьба", "крупные покупки"] },
+            { key: "chu", name: "Чу (除 — Устранение)", desc: "Отличный день для уборки, завершения старых дел, лечения и избавления от лишнего.", doList: ["уборка", "детокс", "закрытие долгов"], avoidList: ["похороны", "важные поездки"] },
+            { key: "man", name: "Мань (满 — Наполнение)", desc: "День изобилия и энергии. Хорош для встреч, праздников и накопления ресурсов.", doList: ["переговоры", "встречи", "покупки в дом"], avoidList: ["суды", "резкие разрывы"] },
+            { key: "ping", name: "Пин (平 — Равновесие)", desc: "Ровный, спокойный день без резких поворотов. Подходит для рутины и быта.", doList: ["рутина", "проверка дел", "спокойный отдых"], avoidList: ["рискованные шаги"] },
+            { key: "ding", name: "Дин (定 — Закрепление)", desc: "Благоприятно для договоров, помолвок, оформления документов и фиксации правил.", doList: ["договоры", "закрепление планов", "ремонт"], avoidList: ["судебные споры", "переезд"] },
+            { key: "zhi", name: "Чжи (执 — Удержание)", desc: "День удержания позиций и практической работы. Не стоит начинать с нуля.", doList: ["доводка проектов", "тренировки", "охрана границ"], avoidList: ["старт с нуля", "переезд"] },
+            { key: "po", name: "По (破 — Разрушение / Ша)", desc: "День слома старых структур и повышенного риска. Лучше сносить, менять и отпускать, чем строить.", doList: ["снос старого", "отказ от привычек", "ревизия"], avoidList: ["свадьба", "открытие бизнеса", "сделки"] },
+            { key: "wei", name: "Вэй (危 — Опасность)", desc: "Повышенная осторожность: не торопитесь, избегайте высоты, экстрима и поспешных решений.", doList: ["осторожность", "проверка безопасности", "тишина"], avoidList: ["риск", "дальние дороги", "подписание бумаг"] },
+            { key: "cheng", name: "Чэн (成 — Успех)", desc: "Один из самых сильных дней для запуска, продаж, презентаций и завершения задач.", doList: ["запуски", "переговоры", "покупки"], avoidList: ["споры", "конфликты"] },
+            { key: "shou", name: "Шоу (收 — Сбор)", desc: "Время собирать плоды, подводить итоги, принимать оплату и сохранять достигнутое.", doList: ["итоги", "сбор долгов", "хранение"], avoidList: ["похороны", "резкие перемены"] },
+            { key: "kai", name: "Кай (开 — Открытие)", desc: "Хорошо для открытий, путешествий, знакомств и новых начинаний.", doList: ["открытие", "поездки", "нетворкинг"], avoidList: ["ремонт крыши", "закрытие дел"] },
+            { key: "bi", name: "Би (闭 — Закрытие)", desc: "День завершения, отдыха и накопления сил. Подходит для ремонта и уединения.", doList: ["отдых", "ремонт", "архивация"], avoidList: ["старт проектов", "переезд"] }
+        ];
+
+        const offset = ((dayBranchIdx - monthBranchIdx) % 12 + 12) % 12;
+        const jianChu = jianChuList[offset];
+        const isShaDay = jianChu.key === "po";
+
+        const dateStr = now.toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" });
+        document.getElementById("todayTitle").textContent = dateStr;
+        document.getElementById("todaySubtitle").textContent = `Ветвь дня: ${branches[dayBranchIdx]} • ${currentTerm.name}`;
+        document.getElementById("todayMeta").innerHTML = `
+            <span class="meta-chip">🧭 ${jianChu.name}</span>
+            <span class="meta-chip">${isShaDay ? "⚠️ День Ша" : "✨ Без Ша"}</span>
+        `;
+
+        document.getElementById("jianchuName").textContent = jianChu.name;
+        document.getElementById("jianchuDesc").textContent = jianChu.desc;
+
+        document.getElementById("shaStatus").textContent = isShaDay
+            ? "Сегодня выраженный день Ша (По / 破)"
+            : "Сегодня нет главного дня Ша (По)";
+        document.getElementById("shaDesc").textContent = isShaDay
+            ? "Энергия дня направлена на разрушение старого и проверку на прочность. Новые обязательства и крупные покупки лучше перенести."
+            : "Критического конфликта ветвей «разрушения» сегодня нет, но всё равно сверяйтесь с личными задачами и самочувствием.";
+
+        const renderChips = (elId, items) => {
+            const el = document.getElementById(elId);
+            el.innerHTML = items.map(item => `<span class="chip">${item}</span>`).join("");
+        };
+        renderChips("doChips", jianChu.doList);
+        renderChips("avoidChips", jianChu.avoidList);
+
+            const seasonTracks = {
+        spring: "spring.webm",
+        summer: "summer.mp3",
+        autumn: "autumn.webm",
+        winter: "winter.webm" 
+    };
+    const audio = document.getElementById("seasonAudio");
+    const toggleBtn = document.getElementById("musicToggle");
+    const bodyClasses = document.body.classList;
+    // Сезон по классу на <body>
+    const currentSeason = ["spring", "summer", "autumn", "winter"].find(s => bodyClasses.contains(s));
+    if (!currentSeason || !seasonTracks[currentSeason]) {
+        toggleBtn.style.display = "none";
+        return;
+    }
+    audio.src = seasonTracks[currentSeason];
+    audio.volume = 0.45;
+    let isMutedByUser = localStorage.getItem("seasonMusicMuted") === "true";
+    function updateButtonState(isPlaying) {
+        if (isPlaying) {
+            toggleBtn.classList.remove("muted");
+            toggleBtn.classList.add("playing");
+        } else {
+            toggleBtn.classList.add("muted");
+            toggleBtn.classList.remove("playing");
+        }
+    }
+    function tryPlay() {
+        if (isMutedByUser) return;
+        audio.play().then(() => {
+            updateButtonState(true);
+        }).catch(() => {
+            updateButtonState(false);
+        });
+    }
+    tryPlay();
+    const unlockAudio = () => {
+        if (!isMutedByUser && audio.paused) {
+            tryPlay();
+        }
+        document.removeEventListener("click", unlockAudio);
+    };
+    document.addEventListener("click", unlockAudio);
+    // Переключение по нажатию на значок мелодии
+    toggleBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (audio.paused) {
+            isMutedByUser = false;
+            localStorage.setItem("seasonMusicMuted", "false");
+            audio.play();
+            updateButtonState(true);
+        } else {
+            isMutedByUser = true;
+            localStorage.setItem("seasonMusicMuted", "true");
+            audio.pause();
+            updateButtonState(false);
+        }
+    });
+});
+
+    </script>
+     <script src="season-animation.js"></script>
+</body>
+</html>

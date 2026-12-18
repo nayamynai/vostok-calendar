@@ -3,10 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Дыхание Времен — Восточный календарь и 24 сезона</title>
+    <title>Туншу — Восточный календарь и 24 сезона</title>
     <link rel="stylesheet" href="style.css">
-</head>
-<body>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📅</text></svg>">
 
     <div class="container">
         
@@ -14,7 +13,7 @@
         <header class="site-header">
             <div class="logo">
                 <span class="logo-icon">时</span>
-                <span class="logo-text">Дыхание Времен</span>
+                <span class="logo-text">Туншу</span>
             </div>
             
             <div class="intro-content">
@@ -38,29 +37,28 @@
         </div>
 
         <!-- Три блока под кругом -->
-        <section class="info-blocks-section">
-            <div class="info-card" onclick="alert('Раздел «Сегодня» в разработке')">
-                <div class="card-icon">☀️</div>
-                <h3 id="todayCardTitle">Сегодня</h3>
-                <p id="todayCardDesc">Загрузка данных текущего дня...</p>
-                <span class="card-link">Советы на сегодня →</span>
-            </div>
+<div class="cards-grid">
+    <a href="segodnya.html" class="info-card" id="todayCardLink">
+        <div class="card-icon">☀️</div>
+        <h3 id="todayCardTitle">Сегодня</h3>
+        <p id="todayCardDesc">Загрузка данных текущего дня...</p>
+        <span class="card-link">Советы на сегодня →</span>
+    </a>
 
-           <a href="calendar-2027.html" class="info-card">
-    <div class="card-icon">📅</div>
-    <h3>Календарь 2027</h3>
-    <p>Полный лунно-солнечный календарь на 2027 год с отмеченными 24 солнечными сезонами и традиционными праздниками.</p>
-    <span class="card-link">Открыть календарь →</span>
-</a>
+    <a href="calendar-2027.html" class="info-card">
+        <div class="card-icon">📅</div>
+        <h3>Календарь 2027</h3>
+        <p>Полный лунно-солнечный календарь на 2027 год с отмеченными 24 солнечными сезонами и традиционными праздниками.</p>
+        <span class="card-link">Открыть календарь →</span>
+    </a>
 
-            <div class="info-card" onclick="alert('Раздел «Праздники» в разработке')">
-                <div class="card-icon">🏮</div>
-                <h3>Праздники</h3>
-                <p>Традиционные восточные праздники (Праздник Весны, Цинмин, Середина Осени) и их обычаи.</p>
-                <span class="card-link">Познать мудрость →</span>
-            </div>
-        </section>
-
+    <a href="prazdniki.html"  class="info-card">
+        <div class="card-icon">🏮</div>
+        <h3>Праздники</h3>
+        <p>Традиционные восточные праздники (Праздник Весны, Цинмин, Середина Осени) и их обычаи.</p>
+        <span class="card-link">Познать мудрость →</span>
+    </a>
+</div>
     </div>
 
     <script src="script.js"></script>
@@ -118,12 +116,9 @@
 document.addEventListener("DOMContentLoaded", () => {
     const audio = document.getElementById("seasonAudio");
     const toggleBtn = document.getElementById("musicToggle");
-    
-    // Укажите здесь путь к вашему главному треку для главной страницы
-    // (например, положите его в папку audio, как и остальные)
-    audio.src = "main.webm"; // или "audio/main.mp3"
-    audio.volume = 0.45; // Комфортная громкость (45%)
-    
+
+    audio.src = "main.webm";
+    audio.volume = 0.45;
     let isMutedByUser = localStorage.getItem("seasonMusicMuted") === "true";
 
     function updateButtonState(isPlaying) {
@@ -141,15 +136,12 @@ document.addEventListener("DOMContentLoaded", () => {
         audio.play().then(() => {
             updateButtonState(true);
         }).catch(() => {
-            // Браузер заблокировал автозапуск — ждём первого клика
             updateButtonState(false);
         });
     }
 
-    // Пробуем запустить сразу
     tryPlay();
 
-    // Запуск при первом клике в любом месте страницы (если браузер заблокировал автостарт)
     const unlockAudio = () => {
         if (!isMutedByUser && audio.paused) {
             tryPlay();
